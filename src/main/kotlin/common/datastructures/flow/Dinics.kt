@@ -93,12 +93,12 @@ object Dinics {
         return 0
     }
 
-    private fun <T> ValueGraph<T & Any, Int>.toFlowGraph(): Map<T, Node<T>> {
+    private fun <T> ValueGraph<T & Any, Int>.toFlowGraph(): Map<T & Any, Node<T & Any>> {
         val nodes = nodes().toList().associateWith { node ->
             Node(node, -1, emptyList())
         }
 
-        fun addEdge(from: Node<T>, to: Node<T>, capacity: Int) {
+        fun addEdge(from: Node<T & Any>, to: Node<T & Any>, capacity: Int) {
             val edge = Edge(to, capacity, 0)
             val reverse = Edge(from, capacity, capacity)
             edge.reverseEdge = reverse

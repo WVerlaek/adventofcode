@@ -48,7 +48,7 @@ class Client(private val baseUrl: String = "https://adventofcode.com") {
             .get()
             .build()
         val response = client.newCall(request).execute()
-        val responseBody = response.body ?: throw RuntimeException("Failed to get input from $url, response code ${response.code}")
+        val responseBody = response.body
         val input = responseBody.string()
         responseBody.close()
         return input
@@ -66,7 +66,7 @@ class Client(private val baseUrl: String = "https://adventofcode.com") {
             .post(requestBody)
             .build()
         val response = client.newCall(request).execute()
-        val responseBody = response.body ?: throw RuntimeException("Failed to get input from $url, response code ${response.code}")
+        val responseBody = response.body
         val responseStr = responseBody.string()
         val (result, isErr) = when {
             rightAnswer in responseStr -> "right answer!" to false
