@@ -4,7 +4,7 @@
 
 set -Eeuo pipefail
 
-CURRENT_YEAR="25"
+CURRENT_YEAR="26"
 
 export DAY="${1:?"Usage: ./new.sh <day> [<year>]"}"
 export YEAR="${2:-"$CURRENT_YEAR"}"
@@ -19,6 +19,8 @@ if ! [[ "$YEAR" =~ $YEAR_REGEX ]]; then
     echo "Invalid year format: $YEAR, must be e.g. '$CURRENT_YEAR'"
     exit 1
 fi
+
+command -v envsubst >/dev/null 2>&1 || { echo >&2 "envsubst is missing, on Mac install by running e.g. 'brew install gettext'"; exit 1; }
 
 ROOT_DIR="$(dirname -- "$0")/.."
 SRC_DIR="${ROOT_DIR}/src/main/kotlin/y${YEAR}"
@@ -45,5 +47,5 @@ envsubst < "$SRC_TEMPLATE" > "$SRC_FILE"
 envsubst < "$TEST_TEMPLATE" > "$TEST_FILE"
 
 echo "Opening files"
-gp open "$SRC_FILE" || echo "Failed to open $SRC_FILE"
-gp open "$TEST_FILE" || echo "Failed to open $TEST_FILE"
+idea "$SRC_FILE" || echo "Failed to open $SRC_FILE"
+idea "$TEST_FILE" || echo "Failed to open $TEST_FILE"
