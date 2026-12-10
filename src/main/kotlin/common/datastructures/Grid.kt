@@ -52,6 +52,7 @@ class Grid<T>(val rows: List<List<Cell<T>>>) {
     val numCols: Int = rows[0].size
 
     fun withinBounds(row: Int, col: Int) = row in rows.indices && col in rows[row].indices
+    fun withinBounds(p: Point) = withinBounds(p.row, p.col)
 
     fun neighbors(cell: Cell<T>, includeDiagonals: Boolean = false): List<Cell<T>> {
         val xs = if (includeDiagonals) neighsXDiags else neighsX
