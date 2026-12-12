@@ -18,6 +18,7 @@ data class Point(val col: Int, val row: Int) {
     operator fun plus(other: Point) = Point(col + other.col, row + other.row)
     operator fun minus(other: Point) = Point(col - other.col, row - other.row)
     operator fun times(n: Int) = Point(col * n, row * n)
+    operator fun div(n: Int) = Point(col / n, row / n)
 
     fun manhattanDistTo(other: Point) = abs(x - other.x) + abs(y - other.y)
 
