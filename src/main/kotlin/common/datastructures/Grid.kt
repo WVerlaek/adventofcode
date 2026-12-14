@@ -22,6 +22,8 @@ fun Dir.toChar() = when (this) {
     else -> error("invalid dir")
 }
 
+fun Dir.opposite() = Dir(-1 * dRow, -1 * dCol)
+
 class Grid<T>(val rows: List<List<Cell<T>>>) {
     constructor(rows: Int, cols: Int, constructor: (row: Int, col: Int) -> T) : this(Array(rows) { row ->
         Array(cols) { col ->
@@ -50,9 +52,11 @@ class Grid<T>(val rows: List<List<Cell<T>>>) {
 
     val numRows: Int = rows.size
     val numCols: Int = rows[0].size
+    val size = numRows * numCols
 
     fun withinBounds(row: Int, col: Int) = row in rows.indices && col in rows[row].indices
     fun withinBounds(p: Point) = withinBounds(p.row, p.col)
+    fun onBorder(row: Int, col: Int) = (row == 0 || row == numRows - 1) && (col == 0 || col == numCols - 1)
 
     fun neighbors(cell: Cell<T>, includeDiagonals: Boolean = false): List<Cell<T>> {
         val xs = if (includeDiagonals) neighsXDiags else neighsX
