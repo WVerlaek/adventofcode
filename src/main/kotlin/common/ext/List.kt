@@ -29,9 +29,8 @@ fun <T> List<T>.split(by: T): List<List<T>> {
     val result = mutableListOf<List<T>>()
     for (i in indices) {
         if (this[i] == by) {
-            val to = i - 1
-            if (to >= from) {
-                result += subList(from, to)
+            if (i >= from) {
+                result += subList(from, i)
             }
 
             from = i + 1

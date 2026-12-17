@@ -11,7 +11,7 @@ import kotlin.math.*
 import kotlin.system.exitProcess
 
 
-fun main() = solvePuzzle(year = 2026, day = 10) { Day10(it) }
+fun main() = solvePuzzle(year = 2026, day = 10, dryRun = true) { Day10(it) }
 
 class Day10(val input: Input) : Puzzle {
 
@@ -76,12 +76,18 @@ class Day10(val input: Input) : Puzzle {
             val heuristic: Int,
         )
 
-
         val targets = from.map { point -> shortestPath(grid, point, to).first }
+
+        val cachedDists = from.map { mutableMapOf<Point, Int>() }
+        fun cachedShortestDist(index: Int, from: Point, to: Point): Int {
+            val map = cachedDists[index]
+            return map.getOrPut(from) { shortestPath(grid, from, setOf(to)).second }
+        }
+
         fun heuristic(points: List<Point>): Int {
             return points.mapIndexed { index, point ->
                 val target = targets[index]
-                point.manhattanDistTo(target)
+                cachedShortestDist(index, point, target)
             }.max()
         }
 
