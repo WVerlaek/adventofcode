@@ -23,3 +23,24 @@ fun <T> MutableList<T>.removeLast(n: Int): List<T> {
     for (i in 0 until n) this.removeAt(size - 1)
     return removed
 }
+
+fun <T> List<T>.split(by: T): List<List<T>> {
+    var from = 0
+    val result = mutableListOf<List<T>>()
+    for (i in indices) {
+        if (this[i] == by) {
+            val to = i - 1
+            if (to >= from) {
+                result += subList(from, to)
+            }
+
+            from = i + 1
+        }
+    }
+
+    if (from <= size) {
+        result += subList(from, size)
+    }
+
+    return result
+}
